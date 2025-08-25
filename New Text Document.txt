@@ -1,0 +1,75 @@
+from pathlib import Path
+
+# Content for setting up local domain mapping for Django
+content = """\
+Local Django Custom Domain Setup
+=================================
+
+If you have a local IP like 172.25.63.36 and want to use a custom domain (e.g., www.pc.com or www.pc-management-dashboard.com):
+
+1. Map Your Domain to Your IP
+-----------------------------
+Windows:
+1. Open Notepad as Administrator.
+2. Edit the hosts file:
+   C:\\Windows\\System32\\drivers\\etc\\hosts
+3. Add:
+   172.25.63.36   www.pc.com
+   172.25.63.36   www.pc-management-dashboard.com
+4. Save.
+
+This will make your browser send www.pc.com requests to 172.25.63.36.
+
+2. Allow Django to Accept the Domain
+-------------------------------------
+In settings.py:
+ALLOWED_HOSTS = [
+    '172.25.63.36',
+    'www.pc.com',
+    'www.pc-management-dashboard.com'
+]
+
+3. Run Django Server on That IP
+--------------------------------
+Command:
+python manage.py runserver 172.25.63.36:8000
+
+4. Access the Site
+-------------------
+In browser:
+http://www.pc.com:8000
+http://www.pc-management-dashboard.com:8000
+
+5. Optional - Remove :8000
+---------------------------
+To remove the port number:
+- Use Apache or Nginx locally to forward port 80 to Django.
+- Or run:
+  sudo python manage.py runserver 172.25.63.36:80
+  (requires admin/root rights).
+
+Now your Django app is accessible via a custom local domain.
+"""
+
+# Save to text file
+file_path = Path("/mnt/data/local_django_custom_domain_setup.txt")
+file_path.write_text(content)
+
+file_path
+
+## Install Required Python Packages
+pip install django==5.2.4
+pip install pandas
+pip install openpyxl
+
+Apply Database Migrations
+python manage.py makemigrations
+python manage.py migrate
+
+Create a Superuser
+python manage.py createsuperuser
+
+Run the Server
+python manage.py runserver
+
+

@@ -1,0 +1,20 @@
+<!-- inventory/templates/delete_confirm.html -->
+{% extends 'base.html' %}
+{% block body_class %}animated-bg{% endblock %}
+{% block content %}
+<div class="container">
+    <div class="card card-danger">
+        <div class="card-header">
+            <h3 class="card-title">Confirm Delete</h3>
+        </div>
+        <div class="card-body">
+            <p>Are you sure you want to delete the PC with Serial Number: {{ pc.serial_number }}?</p>
+            <form method="post">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-danger">Yes, Delete</button>
+                <a href="{% url 'dashboard' %}" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

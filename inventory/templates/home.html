@@ -1,0 +1,22 @@
+<!-- templates/home.html -->
+{% extends 'base.html' %}
+{% block body_class %}animated-bg d-flex align-items-center justify-content-center vh-100{% endblock %}
+{% block content %}
+    <!-- <div class="container">
+        <h1>Welcome to PC Inventory Management</h1>
+        <p>Manage your PC inventory with ease. Login or register to get started.</p>
+        <a href="{% url 'login' %}" class="btn btn-primary">Login</a>
+        <a href="{% url 'register' %}" class="btn btn-secondary">Register</a>
+    </div> -->
+
+     <div class="text-center text-white p-5 shadow-lg rounded bg-dark bg-opacity-75" style="max-width: 600px;">
+        <h1 class="display-4 mb-4">Welcome to Mahalaxmi Inventroy Managenment </span></h1>
+        <p class="lead mb-5"> Start now by logging in or registering!</p>
+        <div class="d-grid gap-3">
+            <a href="{% url 'login' %}" class="btn btn-outline-light btn-lg px-5">Login</a>
+            <!-- <a href="{% url 'register' %}" class="btn btn-info btn-lg px-5 text-white">Register</a> -->
+        </div>
+    </div>
+{% endblock %}
+
+

@@ -1,0 +1,39 @@
+<!-- templates/base.html -->
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PC Inventory</title>
+    <!-- AdminLTE CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2.0/dist/css/adminlte.min.css" 
+          onerror="this.href='{% static 'css/adminlte.min.css' %}'">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Nepali Datepicker CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/nepali-datepicker-bs@1.0.1/dist/css/nepali.datepicker.min.css" 
+          onerror="this.href='{% static 'css/nepali.datepicker.min.css' %}'">
+    <!-- Custom CSS for animated background -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="{% block body_class %}{% endblock %}">
+    {% block content %}
+    {% endblock %}
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- AdminLTE JS -->
+    <script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2.0/dist/js/adminlte.min.js"></script>
+    <!-- Nepali Datepicker JS -->
+    <script src="https://cdn.jsdelivr.net/npm/nepali-datepicker-bs@1.0.1/dist/js/nepali.datepicker.min.js" 
+            onerror="this.src='{% static 'js/nepali.datepicker.min.js' %}'"></script>
+    {% if user.is_authenticated %}
+        <script src="{% static 'js/charts.js' %}"></script>
+        <script src="{% static 'js/nepali_date.js' %}"></script>
+    {% endif %}
+</body>
+</html>
